@@ -1,0 +1,45 @@
+/* Estilo general de la ventana */
+.root {
+    -fx-background-color: #F4F6F9;
+    -fx-font-family: "Arial";
+    -fx-font-size: 13px;
+}
+
+/* Estilo del título superior */
+.encabezado {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A365D;
+    -fx-padding: 15px 0 5px 0;
+}
+
+/* Foco visible al navegar con la tecla TAB */
+.text-field:focused, .combo-box:focused, .button:focused, .list-view:focused {
+    -fx-border-color: #2B6CB0;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+    -fx-background-insets: 0;
+}
+
+.btn-primario {
+    -fx-background-color: #3182CE;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Barra inferior de mensajes */
+.barra-inferior {
+    -fx-background-color: #E2E8F0;
+    -fx-padding: 10px 20px;
+}
+
+/* Colores dinámicos para los mensajes de feedback */
+.texto-exito {
+    -fx-text-fill: #276749;
+    -fx-font-weight: bold;
+}
+
+.texto-error {
+    -fx-text-fill: #C53030;
+    -fx-font-weight: bold;
+}

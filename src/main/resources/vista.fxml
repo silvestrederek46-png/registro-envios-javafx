@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="420.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logistica.Controller">
+
+    <!-- PARTE SUPERIOR: Título -->
+    <top>
+        <Label text="Panel de Control de Envíos" styleClass="encabezado" BorderPane.alignment="CENTER"/>
+    </top>
+
+    <!-- PARTE CENTRAL: Formulario en GridPane y Lista -->
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets top="15.0" right="20.0" bottom="15.0" left="20.0"/>
+            </padding>
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <Label text="Referencia de envío:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="campoReferencia" promptText="Ej: LOG-990" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Estado actual:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="selectorEstado" prefWidth="200.0" promptText="Elija un estado..." GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <!-- CAMBIO MANUAL EN XML: Añadimos defaultButton="true" para activar con Enter y cancelButton="true" para limpiar con Escape -->
+                    <Button fx:id="botonGuardar" text="Guardar" onAction="#accionGuardar" defaultButton="true" styleClass="btn-primario"/>
+                    <Button fx:id="botonLimpiar" text="Limpiar" onAction="#accionLimpiar" cancelButton="true"/>
+                </HBox>
+            </GridPane>
+
+            <Label text="Envíos registrados en esta sesión:"/>
+            <ListView fx:id="visorEnvios" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+
+    <!-- PARTE INFERIOR: Barra de estado para mensajes de error/confirmación -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="barra-inferior">
+            <Label fx:id="etiquetaFeedback" text="Sistema listo. Introduzca un envío."/>
+        </HBox>
+    </bottom>
+</BorderPane>
