@@ -1,31 +1,31 @@
-# Mobile Connect – App Android de Gestión de Repartos
+# Registro de Envíos – Prototipo de Escritorio en JavaFX
 
-Aplicación móvil nativa para Android desarrollada en **Kotlin** y **Jetpack Compose** como proyecto del módulo de Programación Multimedia y Dispositivos Móviles (2.º DAM). Simula la herramienta de trabajo de un repartidor con enfoque **Offline-First**, permitiendo registrar y confirmar entregas incluso sin conexión a Internet.
+Aplicación de escritorio desarrollada en **Java** y **JavaFX** para el módulo de Desarrollo de Interfaces (2.º DAM). Su objetivo es gestionar el registro de envíos logísticos en memoria separando completamente el diseño visual (FXML y CSS) de la lógica de negocio, con foco en usabilidad y accesibilidad por teclado.
 
 ## Funcionalidades principales
-- **Persistencia local (Offline-First):** Guarda todas las entregas primero en una base de datos local **SQLite** (`mobile_connect_repartos.db`), manteniendo los datos tras cerrar la app o activar el Modo Avión.
-- **Interfaz reactiva y contadores en vivo:** Formulario de registro de repartos, contadores dinámicos (*Total*, *Pendientes*, *Entregados*) y tarjetas con diferenciación visual de estado (`PENDIENTE` → `ENTREGADO`).
-- **Sincronización en segundo plano:** Envío de datos en formato JSON mediante peticiones `HTTPS POST` (`HttpsURLConnection`) ejecutadas en hilos secundarios (`Dispatchers.IO`) con Kotlin Coroutines para evitar bloqueos en la interfaz.
-- **Gestión del ciclo de vida y ahorro de batería:** Monitorización de conectividad con `ConnectivityManager` registrada en `onStart()` y liberada en `onStop()`, junto con cierre seguro de SQLite en `onDestroy()`.
-- **Confirmación por SMS:** Envío nativo de mensajes de texto mediante `SmsManager`, gestionando el permiso `SEND_SMS` en tiempo de ejecución y verificando el resultado con `BroadcastReceiver`.
+- **Separación Vista / Lógica:** Diseño estructurado con `BorderPane` y `GridPane` en `vista.fxml` y estilos externos en `estilos.css`.
+- **Gestión de envíos en memoria:** Alta de registros mostrados en un `ListView` y función de limpieza del formulario.
+- **Validación y feedback visual:** Control de campos vacíos con mensajes diferenciados por color (verde para altas correctas, rojo para errores) y reacción en tiempo real al cambiar el estado en el `ComboBox` mediante un `ChangeListener`.
+- **Accesibilidad y navegación por teclado:**
+  - Resaltado visual del componente activo mediante la pseudoclase CSS `:focused` al navegar con la tecla `Tab`.
+  - Edición manual del archivo FXML añadiendo `defaultButton="true"` (confirmar con `Enter`) y `cancelButton="true"` (limpiar con `Esc`).
 
-## Arquitectura y estructura
-El proyecto sigue el patrón **MVVM** para separar la interfaz de la lógica y los datos:
-- `MainActivity.kt`: Interfaz en Jetpack Compose, gestión del ciclo de vida y permisos/envío de SMS.
-- `RepartoViewModel.kt`: Estado reactivo de la pantalla y coordinación de corrutinas.
-- `RepartoRepository.kt`: Operaciones CRUD en SQLite (`SQLiteOpenHelper`) y sincronización HTTPS.
+## Estructura del proyecto
+- `src/main/java/logistica/App.java`: Punto de entrada, carga del FXML y hoja de estilos.
+- `src/main/java/logistica/Controller.java`: Controlador de eventos, validaciones y listeners.
+- `src/main/java/module-info.java`: Configuración modular para JavaFX en JDK moderno.
+- `src/main/resources/vista.fxml` y `estilos.css`: Estructura visual y estilos de la interfaz.
+- `pom.xml`: Gestión de dependencias con Maven (`javafx-controls`, `javafx-fxml`).
 
 ## Tecnologías utilizadas
-- Kotlin & Jetpack Compose
-- Android Studio (verificado en emulador Android 15 / API 35)
-- SQLite nativo
-- Kotlin Coroutines (`Dispatchers.IO` / `Dispatchers.Main`)
+- Java (Maven)
+- JavaFX 21 & Scene Builder
+- FXML y CSS
 
 ## Cómo ejecutar el proyecto
-1. Clona este repositorio y ábrelo en **Android Studio**.
-2. Espera a que Gradle sincronice las dependencias.
-3. Ejecuta la aplicación en un emulador Android (recomendado API 34 o 35) o dispositivo físico.
-4. Acepta el permiso de envío de SMS cuando la app lo solicite al confirmar una entrega.
+1. Clona el repositorio y ábrelo como proyecto Maven en **IntelliJ IDEA**.
+2. Sincroniza las dependencias desde el panel de Maven (`Reload All Maven Projects`).
+3. Ejecuta la clase `App.java`.
 
 ---
 *Desarrollado por Derek Silvestre – Estudiante de 2.º DAM.*
